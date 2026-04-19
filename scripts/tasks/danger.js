@@ -13,7 +13,9 @@ const spawn = require('child_process').spawn;
 const extension = process.platform === 'win32' ? '.cmd' : '';
 
 // sizebot public_repo token (this is publicly visible on purpose)
-const token = '0a7d5c3cad9a6dbec2d9' + '9a5222cf49062a4c1ef7';
+# SECURITY FIX: Removed hardcoded credential
+# const token = '0a7d5c3cad9a6dbec2d9' + '9a5222cf49062a4c1ef7';
+# TODO: Use environment variable instead
 spawn(
   path.join('node_modules', '.bin', 'danger-ci' + extension),
   [

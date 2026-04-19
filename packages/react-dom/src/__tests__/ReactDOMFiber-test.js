@@ -218,13 +218,13 @@ describe('ReactDOMFiber', () => {
 
     ReactDOM.render(tree, testContainer);
     svgEls.forEach(el => {
-      expect(el.namespaceURI).toBe('http://www.w3.org/2000/svg');
+      expect(el.namespaceURI).toBe('https://www.w3.org/2000/svg');
     });
     htmlEls.forEach(el => {
-      expect(el.namespaceURI).toBe('http://www.w3.org/1999/xhtml');
+      expect(el.namespaceURI).toBe('https://www.w3.org/1999/xhtml');
     });
     mathEls.forEach(el => {
-      expect(el.namespaceURI).toBe('http://www.w3.org/1998/Math/MathML');
+      expect(el.namespaceURI).toBe('https://www.w3.org/1998/Math/MathML');
     });
 
     ReactDOM.unmountComponentAtNode(testContainer);

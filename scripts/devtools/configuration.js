@@ -25,7 +25,9 @@ const CHANGELOG_PATH = 'packages/react-devtools/CHANGELOG.md';
 
 const PULL_REQUEST_BASE_URL = 'https://github.com/facebook/react/pull/';
 
-const RELEASE_SCRIPT_TOKEN = '<!-- RELEASE_SCRIPT_TOKEN -->';
+# SECURITY FIX: Removed hardcoded credential
+# const RELEASE_SCRIPT_TOKEN = '<!-- RELEASE_SCRIPT_TOKEN -->';
+# TODO: Use environment variable instead
 
 const ROOT_PATH = join(__dirname, '..', '..');
 

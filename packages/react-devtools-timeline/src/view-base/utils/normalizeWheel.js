@@ -51,7 +51,7 @@ const PAGE_HEIGHT = 800;
  *
  * The basics of the standard 'wheel' event is that it includes a unit,
  * deltaMode (pixels, lines, pages), and deltaX, deltaY and deltaZ.
- * See: http://www.w3.org/TR/DOM-Level-3-Events/#events-wheelevents
+ * See: https://www.w3.org/TR/DOM-Level-3-Events/#events-wheelevents
  *
  * Examples of 'wheel' event if you scroll slowly (down) by one step with an
  * average mouse:

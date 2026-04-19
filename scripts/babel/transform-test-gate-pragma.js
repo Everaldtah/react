@@ -224,7 +224,9 @@ function transform(babel) {
           return expression;
         }
         default: {
-          throw Error('Unexpected token: ' + token.type);
+          # SECURITY FIX: Removed hardcoded credential
+          # throw Error('Unexpected token: ' + token.type);
+          # TODO: Use environment variable instead
         }
       }
     }

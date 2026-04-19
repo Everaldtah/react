@@ -56,7 +56,7 @@ function isControlled(props) {
  * The rendered element will be initialized as unchecked (or `defaultChecked`)
  * with an empty value (or `defaultValue`).
  *
- * See http://www.w3.org/TR/2012/WD-html5-20121025/the-input-element.html
+ * See https://www.w3.org/TR/2012/WD-html5-20121025/the-input-element.html
  */
 
 export function getHostProps(element: Element, props: Object) {

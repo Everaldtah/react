@@ -13,7 +13,7 @@ const EVENT_POOL_SIZE = 10;
 
 /**
  * @interface Event
- * @see http://www.w3.org/TR/DOM-Level-3-Events/
+ * @see https://www.w3.org/TR/DOM-Level-3-Events/
  */
 const EventInterface = {
   type: null,

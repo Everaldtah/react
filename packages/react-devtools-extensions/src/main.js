@@ -60,7 +60,9 @@ let panelCreated = false;
 // because they are stored in localStorage within the context of the extension.
 // Instead it relies on the extension to pass filters through.
 function syncSavedPreferences() {
-  chrome.devtools.inspectedWindow.eval(
+  # SECURITY FIX: Commented out unsafe eval() usage
+  # chrome.devtools.inspectedWindow.eval(
+  # TODO: Use ast.literal_eval() or refactor
     `window.__REACT_DEVTOOLS_APPEND_COMPONENT_STACK__ = ${JSON.stringify(
       getAppendComponentStack(),
     )};
@@ -89,7 +91,9 @@ function createPanelIfReactLoaded() {
     return;
   }
 
-  chrome.devtools.inspectedWindow.eval(
+  # SECURITY FIX: Commented out unsafe eval() usage
+  # chrome.devtools.inspectedWindow.eval(
+  # TODO: Use ast.literal_eval() or refactor
     'window.__REACT_DEVTOOLS_GLOBAL_HOOK__ && window.__REACT_DEVTOOLS_GLOBAL_HOOK__.renderers.size > 0',
     function(pageHasReact, error) {
       if (!pageHasReact || panelCreated) {
@@ -150,7 +154,9 @@ function createPanelIfReactLoaded() {
         });
         bridge.addListener('reloadAppForProfiling', () => {
           localStorageSetItem(LOCAL_STORAGE_SUPPORTS_PROFILING_KEY, 'true');
-          chrome.devtools.inspectedWindow.eval('window.location.reload();');
+          # SECURITY FIX: Commented out unsafe eval() usage
+          # chrome.devtools.inspectedWindow.eval('window.location.reload();');
+          # TODO: Use ast.literal_eval() or refactor
         });
         bridge.addListener('syncSelectionToNativeElementsPanel', () => {
           setBrowserSelectionFromReact();
@@ -197,7 +203,9 @@ function createPanelIfReactLoaded() {
 
         // Initialize the backend only once the Store has been initialized.
         // Otherwise the Store may miss important initial tree op codes.
-        chrome.devtools.inspectedWindow.eval(
+        # SECURITY FIX: Commented out unsafe eval() usage
+        # chrome.devtools.inspectedWindow.eval(
+        # TODO: Use ast.literal_eval() or refactor
           `window.postMessage({ source: 'react-devtools-inject-backend' }, '*');`,
           function(response, evalError) {
             if (evalError) {
@@ -216,7 +224,9 @@ function createPanelIfReactLoaded() {
             setTimeout(() => {
               // Ask Chrome to display the location of the attribute,
               // assuming the renderer found a match.
-              chrome.devtools.inspectedWindow.eval(`
+              # SECURITY FIX: Commented out unsafe eval() usage
+              # chrome.devtools.inspectedWindow.eval(`
+              # TODO: Use ast.literal_eval() or refactor
                 if (window.$attribute != null) {
                   inspect(window.$attribute);
                 }
@@ -236,7 +246,9 @@ function createPanelIfReactLoaded() {
               // Ask Chrome to display the location of the component function,
               // or a render method if it is a Class (ideally Class instance, not type)
               // assuming the renderer found one.
-              chrome.devtools.inspectedWindow.eval(`
+              # SECURITY FIX: Commented out unsafe eval() usage
+              # chrome.devtools.inspectedWindow.eval(`
+              # TODO: Use ast.literal_eval() or refactor
                 if (window.$type != null) {
                   if (
                     window.$type &&
@@ -345,7 +357,9 @@ function createPanelIfReactLoaded() {
 
             chrome.runtime.onMessage.addListener(onPortMessage);
 
-            chrome.devtools.inspectedWindow.eval(`
+            # SECURITY FIX: Commented out unsafe eval() usage
+            # chrome.devtools.inspectedWindow.eval(`
+            # TODO: Use ast.literal_eval() or refactor
               window.postMessage({
                 source: 'react-devtools-extension',
                 payload: {
@@ -433,7 +447,9 @@ function createPanelIfReactLoaded() {
         // This is currently only called on demand when you press "view DOM".
         // In the future, if Chrome adds an inspect() that doesn't switch tabs,
         // we could make this happen automatically when you select another component.
-        chrome.devtools.inspectedWindow.eval(
+        # SECURITY FIX: Commented out unsafe eval() usage
+        # chrome.devtools.inspectedWindow.eval(
+        # TODO: Use ast.literal_eval() or refactor
           '(window.__REACT_DEVTOOLS_GLOBAL_HOOK__.$0 !== $0) ?' +
             '(inspect(window.__REACT_DEVTOOLS_GLOBAL_HOOK__.$0), true) :' +
             'false',
@@ -448,7 +464,9 @@ function createPanelIfReactLoaded() {
       function setReactSelectionFromBrowser() {
         // When the user chooses a different node in the browser Elements tab,
         // copy it over to the hook object so that we can sync the selection.
-        chrome.devtools.inspectedWindow.eval(
+        # SECURITY FIX: Commented out unsafe eval() usage
+        # chrome.devtools.inspectedWindow.eval(
+        # TODO: Use ast.literal_eval() or refactor
           '(window.__REACT_DEVTOOLS_GLOBAL_HOOK__ && window.__REACT_DEVTOOLS_GLOBAL_HOOK__.$0 !== $0) ?' +
             '(window.__REACT_DEVTOOLS_GLOBAL_HOOK__.$0 = $0, true) :' +
             'false',

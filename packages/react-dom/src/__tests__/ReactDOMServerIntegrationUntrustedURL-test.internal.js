@@ -21,10 +21,10 @@ let ReactTestUtils;
 function runTests(itRenders, itRejectsRendering, expectToReject) {
   itRenders('a http link with the word javascript in it', async render => {
     const e = await render(
-      <a href="http://javascript:0/thisisfine">Click me</a>,
+      <a href="https://javascript:0/thisisfine">Click me</a>,
     );
     expect(e.tagName).toBe('A');
-    expect(e.href).toBe('http://javascript:0/thisisfine');
+    expect(e.href).toBe('https://javascript:0/thisisfine');
   });
 
   itRejectsRendering('a javascript protocol href', async render => {
@@ -133,7 +133,7 @@ function runTests(itRenders, itRejectsRendering, expectToReject) {
         1,
       );
       expect(
-        e.firstChild.getAttributeNS('http://www.w3.org/1999/xlink', 'href'),
+        e.firstChild.getAttributeNS('https://www.w3.org/1999/xlink', 'href'),
       ).toBe('javascript:notfine');
     },
   );

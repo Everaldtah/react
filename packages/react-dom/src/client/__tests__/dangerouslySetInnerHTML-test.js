@@ -58,7 +58,7 @@ describe('dangerouslySetInnerHTML', () => {
     it('sets innerHTML on it', () => {
       const html = '<circle></circle>';
       const container = document.createElementNS(
-        'http://www.w3.org/2000/svg',
+        'https://www.w3.org/2000/svg',
         'svg',
       );
       ReactDOM.render(
@@ -74,7 +74,7 @@ describe('dangerouslySetInnerHTML', () => {
       const secondHtml = '<circle></circle>';
 
       const container = document.createElementNS(
-        'http://www.w3.org/2000/svg',
+        'https://www.w3.org/2000/svg',
         'svg',
       );
       ReactDOM.render(

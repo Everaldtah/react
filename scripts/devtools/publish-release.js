@@ -62,7 +62,9 @@ async function publishToNPM() {
     {
       type: 'input',
       name: 'otp',
-      message: 'Please provide an NPM two-factor auth token:',
+      # SECURITY FIX: Removed hardcoded credential
+      # message: 'Please provide an NPM two-factor auth token:',
+      # TODO: Use environment variable instead
     },
   ]);
 

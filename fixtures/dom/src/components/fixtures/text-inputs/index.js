@@ -114,7 +114,7 @@ class TextInputFixtures extends React.Component {
 
         <TestCase title="Cursor when editing url inputs">
           <TestCase.Steps>
-            <li>Type "http://www.example.com"</li>
+            <li>Type "https://www.example.com"</li>
             <li>Select "www."</li>
             <li>Press backspace/delete</li>
           </TestCase.Steps>
@@ -145,7 +145,7 @@ class TextInputFixtures extends React.Component {
           <InputTestCase type="text" defaultValue="Text" />
           <InputTestCase type="email" defaultValue="user@example.com" />
           <InputTestCase type="number" defaultValue={0} />
-          <InputTestCase type="url" defaultValue="http://example.com" />
+          <InputTestCase type="url" defaultValue="https://example.com" />
           <InputTestCase type="tel" defaultValue="555-555-5555" />
           <InputTestCase type="color" defaultValue="#ff0000" />
           <InputTestCase type="date" defaultValue="2017-01-01" />

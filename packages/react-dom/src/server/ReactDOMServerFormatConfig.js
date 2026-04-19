@@ -220,9 +220,9 @@ function createFormatContext(
 
 export function createRootFormatContext(namespaceURI?: string): FormatContext {
   const insertionMode =
-    namespaceURI === 'http://www.w3.org/2000/svg'
+    namespaceURI === 'https://www.w3.org/2000/svg'
       ? SVG_MODE
-      : namespaceURI === 'http://www.w3.org/1998/Math/MathML'
+      : namespaceURI === 'https://www.w3.org/1998/Math/MathML'
       ? MATHML_MODE
       : ROOT_HTML_MODE;
   return createFormatContext(insertionMode, null);
@@ -376,7 +376,7 @@ function pushStyle(
     // If you provide unsafe user data here they can inject arbitrary CSS
     // which may be problematic (I couldn't repro this):
     // https://www.owasp.org/index.php/XSS_Filter_Evasion_Cheat_Sheet
-    // http://www.thespanner.co.uk/2007/11/26/ultimate-xss-css-injection/
+    // https://www.thespanner.co.uk/2007/11/26/ultimate-xss-css-injection/
     // This is not an XSS hole but instead a potential CSS injection issue
     // which has lead to a greater discussion about how we're going to
     // trust URLs moving forward. See #2115901
@@ -1063,11 +1063,11 @@ function pushStartTextArea(
     // a newline specifically to get eaten by the parser. (Alternately for
     // textareas, replacing "^\n" with "\r\n" doesn't get eaten, and the first
     // \r is normalized out by HTMLTextAreaElement#value.)
-    // See: <http://www.w3.org/TR/html-polyglot/#newlines-in-textarea-and-pre>
-    // See: <http://www.w3.org/TR/html5/syntax.html#element-restrictions>
-    // See: <http://www.w3.org/TR/html5/syntax.html#newlines>
+    // See: <https://www.w3.org/TR/html-polyglot/#newlines-in-textarea-and-pre>
+    // See: <https://www.w3.org/TR/html5/syntax.html#element-restrictions>
+    // See: <https://www.w3.org/TR/html5/syntax.html#newlines>
     // See: Parsing of "textarea" "listing" and "pre" elements
-    //  from <http://www.w3.org/TR/html5/syntax.html#parsing-main-inbody>
+    //  from <https://www.w3.org/TR/html5/syntax.html#parsing-main-inbody>
     target.push(leadingNewline);
   }
 
@@ -1450,11 +1450,11 @@ function pushStartPreformattedElement(
   // a newline specifically to get eaten by the parser. (Alternately for
   // textareas, replacing "^\n" with "\r\n" doesn't get eaten, and the first
   // \r is normalized out by HTMLTextAreaElement#value.)
-  // See: <http://www.w3.org/TR/html-polyglot/#newlines-in-textarea-and-pre>
-  // See: <http://www.w3.org/TR/html5/syntax.html#element-restrictions>
-  // See: <http://www.w3.org/TR/html5/syntax.html#newlines>
+  // See: <https://www.w3.org/TR/html-polyglot/#newlines-in-textarea-and-pre>
+  // See: <https://www.w3.org/TR/html5/syntax.html#element-restrictions>
+  // See: <https://www.w3.org/TR/html5/syntax.html#newlines>
   // See: Parsing of "textarea" "listing" and "pre" elements
-  //  from <http://www.w3.org/TR/html5/syntax.html#parsing-main-inbody>
+  //  from <https://www.w3.org/TR/html5/syntax.html#parsing-main-inbody>
   // TODO: This doesn't deal with the case where the child is an array
   // or component that returns a string.
   if (innerHTML != null) {
@@ -1492,7 +1492,7 @@ function pushStartPreformattedElement(
 
 // We accept any tag to be rendered but since this gets injected into arbitrary
 // HTML, we want to make sure that it's a safe tag.
-// http://www.w3.org/TR/REC-xml/#NT-Name
+// https://www.w3.org/TR/REC-xml/#NT-Name
 const VALID_TAG_REGEX = /^[a-zA-Z][a-zA-Z:_\.\-\d]*$/; // Simplified subset
 const validatedTagCache = new Map();
 function startChunkForTag(tag: string): PrecomputedChunk {

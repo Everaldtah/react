@@ -138,7 +138,7 @@ function createSyntheticEvent(Interface: EventInterfaceType) {
 
 /**
  * @interface Event
- * @see http://www.w3.org/TR/DOM-Level-3-Events/
+ * @see https://www.w3.org/TR/DOM-Level-3-Events/
  */
 const EventInterface = {
   eventPhase: 0,
@@ -178,7 +178,7 @@ function updateMouseMovementPolyfillState(event) {
 
 /**
  * @interface MouseEvent
- * @see http://www.w3.org/TR/DOM-Level-3-Events/
+ * @see https://www.w3.org/TR/DOM-Level-3-Events/
  */
 const MouseEventInterface: EventInterfaceType = {
   ...UIEventInterface,
@@ -224,7 +224,7 @@ export const SyntheticMouseEvent = createSyntheticEvent(MouseEventInterface);
 
 /**
  * @interface DragEvent
- * @see http://www.w3.org/TR/DOM-Level-3-Events/
+ * @see https://www.w3.org/TR/DOM-Level-3-Events/
  */
 const DragEventInterface: EventInterfaceType = {
   ...MouseEventInterface,
@@ -234,7 +234,7 @@ export const SyntheticDragEvent = createSyntheticEvent(DragEventInterface);
 
 /**
  * @interface FocusEvent
- * @see http://www.w3.org/TR/DOM-Level-3-Events/
+ * @see https://www.w3.org/TR/DOM-Level-3-Events/
  */
 const FocusEventInterface: EventInterfaceType = {
   ...UIEventInterface,
@@ -244,7 +244,7 @@ export const SyntheticFocusEvent = createSyntheticEvent(FocusEventInterface);
 
 /**
  * @interface Event
- * @see http://www.w3.org/TR/css3-animations/#AnimationEvent-interface
+ * @see https://www.w3.org/TR/css3-animations/#AnimationEvent-interface
  * @see https://developer.mozilla.org/en-US/docs/Web/API/AnimationEvent
  */
 const AnimationEventInterface: EventInterfaceType = {
@@ -259,7 +259,7 @@ export const SyntheticAnimationEvent = createSyntheticEvent(
 
 /**
  * @interface Event
- * @see http://www.w3.org/TR/clipboard-apis/
+ * @see https://www.w3.org/TR/clipboard-apis/
  */
 const ClipboardEventInterface: EventInterfaceType = {
   ...EventInterface,
@@ -275,7 +275,7 @@ export const SyntheticClipboardEvent = createSyntheticEvent(
 
 /**
  * @interface Event
- * @see http://www.w3.org/TR/DOM-Level-3-Events/#events-compositionevents
+ * @see https://www.w3.org/TR/DOM-Level-3-Events/#events-compositionevents
  */
 const CompositionEventInterface: EventInterfaceType = {
   ...EventInterface,
@@ -287,7 +287,7 @@ export const SyntheticCompositionEvent = createSyntheticEvent(
 
 /**
  * @interface Event
- * @see http://www.w3.org/TR/2013/WD-DOM-Level-3-Events-20131105
+ * @see https://www.w3.org/TR/2013/WD-DOM-Level-3-Events-20131105
  *      /#events-inputevents
  */
 // Happens to share the same list for now.
@@ -391,7 +391,7 @@ function getEventKey(nativeEvent) {
 
 /**
  * Translation from modifier key to the associated property in the event.
- * @see http://www.w3.org/TR/DOM-Level-3-Events/#keys-Modifiers
+ * @see https://www.w3.org/TR/DOM-Level-3-Events/#keys-Modifiers
  */
 const modifierKeyToProp = {
   Alt: 'altKey',
@@ -419,7 +419,7 @@ function getEventModifierState(nativeEvent) {
 
 /**
  * @interface KeyboardEvent
- * @see http://www.w3.org/TR/DOM-Level-3-Events/
+ * @see https://www.w3.org/TR/DOM-Level-3-Events/
  */
 const KeyboardEventInterface = {
   ...UIEventInterface,
@@ -476,7 +476,7 @@ export const SyntheticKeyboardEvent = createSyntheticEvent(
 
 /**
  * @interface PointerEvent
- * @see http://www.w3.org/TR/pointerevents/
+ * @see https://www.w3.org/TR/pointerevents/
  */
 const PointerEventInterface = {
   ...MouseEventInterface,
@@ -497,7 +497,7 @@ export const SyntheticPointerEvent = createSyntheticEvent(
 
 /**
  * @interface TouchEvent
- * @see http://www.w3.org/TR/touch-events/
+ * @see https://www.w3.org/TR/touch-events/
  */
 const TouchEventInterface = {
   ...UIEventInterface,
@@ -514,7 +514,7 @@ export const SyntheticTouchEvent = createSyntheticEvent(TouchEventInterface);
 
 /**
  * @interface Event
- * @see http://www.w3.org/TR/2009/WD-css3-transitions-20090320/#transition-events-
+ * @see https://www.w3.org/TR/2009/WD-css3-transitions-20090320/#transition-events-
  * @see https://developer.mozilla.org/en-US/docs/Web/API/TransitionEvent
  */
 const TransitionEventInterface = {
@@ -529,7 +529,7 @@ export const SyntheticTransitionEvent = createSyntheticEvent(
 
 /**
  * @interface WheelEvent
- * @see http://www.w3.org/TR/DOM-Level-3-Events/
+ * @see https://www.w3.org/TR/DOM-Level-3-Events/
  */
 const WheelEventInterface = {
   ...MouseEventInterface,

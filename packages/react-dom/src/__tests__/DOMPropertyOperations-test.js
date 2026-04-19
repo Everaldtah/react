@@ -52,13 +52,13 @@ describe('DOMPropertyOperations', () => {
 
     it('should set values as namespace attributes if necessary', () => {
       const container = document.createElementNS(
-        'http://www.w3.org/2000/svg',
+        'https://www.w3.org/2000/svg',
         'svg',
       );
       ReactDOM.render(<image xlinkHref="about:blank" />, container);
       expect(
         container.firstChild.getAttributeNS(
-          'http://www.w3.org/1999/xlink',
+          'https://www.w3.org/1999/xlink',
           'href',
         ),
       ).toBe('about:blank');

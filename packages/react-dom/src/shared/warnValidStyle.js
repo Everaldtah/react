@@ -37,7 +37,7 @@ if (__DEV__) {
       'Unsupported style property %s. Did you mean %s?',
       name,
       // As Andi Smith suggests
-      // (http://www.andismith.com/blog/2012/02/modernizr-prefixed/), an `-ms` prefix
+      // (https://www.andismith.com/blog/2012/02/modernizr-prefixed/), an `-ms` prefix
       // is converted to lowercase `ms`.
       camelize(name.replace(msPattern, 'ms-')),
     );

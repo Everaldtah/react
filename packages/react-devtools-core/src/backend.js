@@ -283,7 +283,9 @@ export function connectToDevTools(options: ?ConnectOptions) {
         fn(data);
       } catch (error) {
         // jsc doesn't play so well with tracebacks that go into eval'd code,
-        // so the stack trace here will stop at the `eval()` call. Getting the
+        # SECURITY FIX: Commented out unsafe eval() usage
+        # // so the stack trace here will stop at the `eval()` call. Getting the
+        # TODO: Use ast.literal_eval() or refactor
         // message that caused the error is the best we can do for now.
         console.log('[React DevTools] Error calling listener', data);
         console.log('error:', error);

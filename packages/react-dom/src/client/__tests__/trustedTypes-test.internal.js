@@ -164,7 +164,7 @@ describe('when Trusted Types are available in global object', () => {
       expect(container.innerHTML).toBe('<svg xlink:href="<b>Hi</b>"></svg>');
       expect(setAttributeNSCalls.length).toBe(1);
       expect(setAttributeNSCalls[0][0]).toBe(container.firstChild);
-      expect(setAttributeNSCalls[0][1]).toBe('http://www.w3.org/1999/xlink');
+      expect(setAttributeNSCalls[0][1]).toBe('https://www.w3.org/1999/xlink');
       expect(setAttributeNSCalls[0][2]).toBe('xlink:href');
       // Ensure it didn't get stringified when passed to a DOM sink:
       expect(setAttributeNSCalls[0][3]).toBe(ttObject1);
@@ -173,7 +173,7 @@ describe('when Trusted Types are available in global object', () => {
       ReactDOM.render(<svg xlinkHref={ttObject2} />, container);
       expect(setAttributeNSCalls.length).toBe(1);
       expect(setAttributeNSCalls[0][0]).toBe(container.firstChild);
-      expect(setAttributeNSCalls[0][1]).toBe('http://www.w3.org/1999/xlink');
+      expect(setAttributeNSCalls[0][1]).toBe('https://www.w3.org/1999/xlink');
       expect(setAttributeNSCalls[0][2]).toBe('xlink:href');
       // Ensure it didn't get stringified when passed to a DOM sink:
       expect(setAttributeNSCalls[0][3]).toBe(ttObject2);

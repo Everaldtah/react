@@ -682,7 +682,7 @@ window.stories = [
     time: 1493153342,
     title: 'New England Lost Ski Areas Project',
     type: 'story',
-    url: 'http://www.nelsap.org/',
+    url: 'https://www.nelsap.org/',
   },
   {
     by: 'golfer',
@@ -792,7 +792,7 @@ window.stories = [
       'The Republican Lawmaker Who Secretly Created Reddit’s Women-Hating ‘Red Pill’',
     type: 'story',
     url:
-      'http://www.thedailybeast.com/articles/2017/04/25/the-republican-lawmaker-who-secretly-created-reddit-s-women-hating-red-pill.html',
+      'https://www.thedailybeast.com/articles/2017/04/25/the-republican-lawmaker-who-secretly-created-reddit-s-women-hating-red-pill.html',
   },
   {
     by: 'anguswithgusto',

@@ -380,7 +380,7 @@ describe('SimpleEventPlugin', function() {
   });
 
   describe('iOS bubbling click fix', function() {
-    // See http://www.quirksmode.org/blog/archives/2010/09/click_event_del.html
+    // See https://www.quirksmode.org/blog/archives/2010/09/click_event_del.html
 
     it('does not add a local click to interactive elements', function() {
       container = document.createElement('div');
