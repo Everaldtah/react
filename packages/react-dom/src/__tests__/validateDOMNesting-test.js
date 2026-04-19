@@ -20,7 +20,7 @@ function expectWarnings(tags, warnings = [], withoutStack = 0) {
   const containerTag = tags.shift();
   const container =
     containerTag === 'svg'
-      ? document.createElementNS('http://www.w3.org/2000/svg', containerTag)
+      ? document.createElementNS('https://www.w3.org/2000/svg', containerTag)
       : document.createElement(containerTag);
 
   while (tags.length) {

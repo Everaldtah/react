@@ -23,10 +23,10 @@ describe('ReactDOMSVG', () => {
   it('creates initial namespaced markup', () => {
     const markup = ReactDOMServer.renderToString(
       <svg>
-        <image xlinkHref="http://i.imgur.com/w7GCRPb.png" />
+        <image xlinkHref="https://i.imgur.com/w7GCRPb.png" />
       </svg>,
     );
-    expect(markup).toContain('xlink:href="http://i.imgur.com/w7GCRPb.png"');
+    expect(markup).toContain('xlink:href="https://i.imgur.com/w7GCRPb.png"');
   });
 
   it('creates elements with SVG namespace inside SVG tag during mount', () => {
@@ -55,7 +55,7 @@ describe('ReactDOMSVG', () => {
                   <svg ref={el => (svg4 = el)} />
                   <image
                     ref={el => (image = el)}
-                    xlinkHref="http://i.imgur.com/w7GCRPb.png"
+                    xlinkHref="https://i.imgur.com/w7GCRPb.png"
                   />
                 </svg>
                 <div ref={el => (div = el)} />
@@ -63,7 +63,7 @@ describe('ReactDOMSVG', () => {
             </svg>
             <image
               ref={el => (image2 = el)}
-              xlinkHref="http://i.imgur.com/w7GCRPb.png"
+              xlinkHref="https://i.imgur.com/w7GCRPb.png"
             />
             <foreignObject ref={el => (foreignObject2 = el)}>
               <div ref={el => (div2 = el)} />
@@ -74,7 +74,7 @@ describe('ReactDOMSVG', () => {
           <svg>
             <image
               ref={el => (image3 = el)}
-              xlinkHref="http://i.imgur.com/w7GCRPb.png"
+              xlinkHref="https://i.imgur.com/w7GCRPb.png"
             />
           </svg>
         </p>
@@ -83,29 +83,29 @@ describe('ReactDOMSVG', () => {
       node,
     );
     [svg, svg2, svg3, svg4].forEach(el => {
-      expect(el.namespaceURI).toBe('http://www.w3.org/2000/svg');
+      expect(el.namespaceURI).toBe('https://www.w3.org/2000/svg');
       // SVG tagName is case sensitive.
       expect(el.tagName).toBe('svg');
     });
-    expect(g.namespaceURI).toBe('http://www.w3.org/2000/svg');
+    expect(g.namespaceURI).toBe('https://www.w3.org/2000/svg');
     expect(g.tagName).toBe('g');
     expect(g.getAttribute('stroke-width')).toBe('5');
-    expect(p.namespaceURI).toBe('http://www.w3.org/1999/xhtml');
+    expect(p.namespaceURI).toBe('https://www.w3.org/1999/xhtml');
     // DOM tagName is capitalized by browsers.
     expect(p.tagName).toBe('P');
     [image, image2, image3].forEach(el => {
-      expect(el.namespaceURI).toBe('http://www.w3.org/2000/svg');
+      expect(el.namespaceURI).toBe('https://www.w3.org/2000/svg');
       expect(el.tagName).toBe('image');
-      expect(el.getAttributeNS('http://www.w3.org/1999/xlink', 'href')).toBe(
-        'http://i.imgur.com/w7GCRPb.png',
+      expect(el.getAttributeNS('https://www.w3.org/1999/xlink', 'href')).toBe(
+        'https://i.imgur.com/w7GCRPb.png',
       );
     });
     [foreignObject, foreignObject2].forEach(el => {
-      expect(el.namespaceURI).toBe('http://www.w3.org/2000/svg');
+      expect(el.namespaceURI).toBe('https://www.w3.org/2000/svg');
       expect(el.tagName).toBe('foreignObject');
     });
     [div, div2, div3].forEach(el => {
-      expect(el.namespaceURI).toBe('http://www.w3.org/1999/xhtml');
+      expect(el.namespaceURI).toBe('https://www.w3.org/1999/xhtml');
       expect(el.tagName).toBe('DIV');
     });
   });
@@ -140,7 +140,7 @@ describe('ReactDOMSVG', () => {
                   <svg ref={el => (svg4 = el)} />
                   <image
                     ref={el => (image = el)}
-                    xlinkHref="http://i.imgur.com/w7GCRPb.png"
+                    xlinkHref="https://i.imgur.com/w7GCRPb.png"
                   />
                 </svg>
                 <div ref={el => (div = el)} />
@@ -148,7 +148,7 @@ describe('ReactDOMSVG', () => {
             </svg>
             <image
               ref={el => (image2 = el)}
-              xlinkHref="http://i.imgur.com/w7GCRPb.png"
+              xlinkHref="https://i.imgur.com/w7GCRPb.png"
             />
             <foreignObject ref={el => (foreignObject2 = el)}>
               <div ref={el => (div2 = el)} />
@@ -168,26 +168,26 @@ describe('ReactDOMSVG', () => {
     inst.setState({step: 1});
 
     [svg, svg2, svg3, svg4].forEach(el => {
-      expect(el.namespaceURI).toBe('http://www.w3.org/2000/svg');
+      expect(el.namespaceURI).toBe('https://www.w3.org/2000/svg');
       // SVG tagName is case sensitive.
       expect(el.tagName).toBe('svg');
     });
-    expect(g.namespaceURI).toBe('http://www.w3.org/2000/svg');
+    expect(g.namespaceURI).toBe('https://www.w3.org/2000/svg');
     expect(g.tagName).toBe('g');
     expect(g.getAttribute('stroke-width')).toBe('5');
     [image, image2].forEach(el => {
-      expect(el.namespaceURI).toBe('http://www.w3.org/2000/svg');
+      expect(el.namespaceURI).toBe('https://www.w3.org/2000/svg');
       expect(el.tagName).toBe('image');
-      expect(el.getAttributeNS('http://www.w3.org/1999/xlink', 'href')).toBe(
-        'http://i.imgur.com/w7GCRPb.png',
+      expect(el.getAttributeNS('https://www.w3.org/1999/xlink', 'href')).toBe(
+        'https://i.imgur.com/w7GCRPb.png',
       );
     });
     [foreignObject, foreignObject2].forEach(el => {
-      expect(el.namespaceURI).toBe('http://www.w3.org/2000/svg');
+      expect(el.namespaceURI).toBe('https://www.w3.org/2000/svg');
       expect(el.tagName).toBe('foreignObject');
     });
     [div, div2].forEach(el => {
-      expect(el.namespaceURI).toBe('http://www.w3.org/1999/xhtml');
+      expect(el.namespaceURI).toBe('https://www.w3.org/1999/xhtml');
       // DOM tagName is capitalized by browsers.
       expect(el.tagName).toBe('DIV');
     });
@@ -195,33 +195,33 @@ describe('ReactDOMSVG', () => {
 
   it('can render SVG into a non-React SVG tree', () => {
     const outerSVGRoot = document.createElementNS(
-      'http://www.w3.org/2000/svg',
+      'https://www.w3.org/2000/svg',
       'svg',
     );
     const container = document.createElementNS(
-      'http://www.w3.org/2000/svg',
+      'https://www.w3.org/2000/svg',
       'g',
     );
     outerSVGRoot.appendChild(container);
     let image;
     ReactDOM.render(<image ref={el => (image = el)} />, container);
-    expect(image.namespaceURI).toBe('http://www.w3.org/2000/svg');
+    expect(image.namespaceURI).toBe('https://www.w3.org/2000/svg');
     expect(image.tagName).toBe('image');
   });
 
   it('can render HTML into a foreignObject in non-React SVG tree', () => {
     const outerSVGRoot = document.createElementNS(
-      'http://www.w3.org/2000/svg',
+      'https://www.w3.org/2000/svg',
       'svg',
     );
     const container = document.createElementNS(
-      'http://www.w3.org/2000/svg',
+      'https://www.w3.org/2000/svg',
       'foreignObject',
     );
     outerSVGRoot.appendChild(container);
     let div;
     ReactDOM.render(<div ref={el => (div = el)} />, container);
-    expect(div.namespaceURI).toBe('http://www.w3.org/1999/xhtml');
+    expect(div.namespaceURI).toBe('https://www.w3.org/1999/xhtml');
     expect(div.tagName).toBe('DIV');
   });
 });

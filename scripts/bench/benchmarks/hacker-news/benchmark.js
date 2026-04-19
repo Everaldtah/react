@@ -16,7 +16,7 @@
   function getHostUrl(url) {
     return (url + '')
       .replace('https://', '')
-      .replace('http://', '')
+      .replace('https://', '')
       .split('/')[0];
   }
 

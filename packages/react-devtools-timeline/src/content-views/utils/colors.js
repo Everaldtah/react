@@ -36,7 +36,7 @@ export function dimmedColor(color: HslaColor, dimDelta: number): HslaColor {
 function hashCode(string: string): number {
   // Hash algorithm for substrings is described in "Über die Komplexität der Multiplikation in
   // eingeschränkten Branchingprogrammmodellen" by Woelfe.
-  // http://opendatastructures.org/versions/edition-0.1d/ods-java/node33.html#SECTION00832000000000000000
+  // https://opendatastructures.org/versions/edition-0.1d/ods-java/node33.html#SECTION00832000000000000000
   const p = (1 << 30) * 4 - 5; // prime: 2^32 - 5
   const z = 0x5033d967; // 32 bits from random.org
   const z2 = 0x59d2f15d; // random odd 32 bit number

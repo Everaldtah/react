@@ -234,7 +234,7 @@ function getRenderedAttributeValue(
 
   function createContainer() {
     if (containerTagName === 'svg') {
-      return document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+      return document.createElementNS('https://www.w3.org/2000/svg', 'svg');
     } else if (containerTagName === 'document') {
       return document.implementation.createHTMLDocument('');
     } else {

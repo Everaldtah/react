@@ -1225,7 +1225,7 @@ describe('ReactDOMComponent', () => {
       ReactDOM.render(
         <video>
           <source
-            src="http://example.org/video"
+            src="https://example.org/video"
             type="video/mp4"
             onError={e => console.log('onError called')}
           />
@@ -1477,7 +1477,7 @@ describe('ReactDOMComponent', () => {
       ReactDOM.render(
         <svg>
           <image
-            xlinkHref="http://example.org/image"
+            xlinkHref="https://example.org/image"
             onError={e => console.log('onError called')}
             onLoad={e => console.log('onLoad called')}
           />
@@ -1506,7 +1506,7 @@ describe('ReactDOMComponent', () => {
       const onLoad = jest.fn();
 
       ReactDOM.render(
-        <link href="http://example.org/link" onLoad={onLoad} />,
+        <link href="https://example.org/link" onLoad={onLoad} />,
         container,
       );
 
@@ -1524,7 +1524,7 @@ describe('ReactDOMComponent', () => {
       const onError = jest.fn();
 
       ReactDOM.render(
-        <link href="http://example.org/link" onError={onError} />,
+        <link href="https://example.org/link" onError={onError} />,
         container,
       );
 

@@ -1326,10 +1326,10 @@ describe('ReactDOMFizzServer', () => {
     );
 
     expect(container.querySelector('#my-path').namespaceURI).toBe(
-      'http://www.w3.org/2000/svg',
+      'https://www.w3.org/2000/svg',
     );
     expect(container.querySelector('#my-mi').namespaceURI).toBe(
-      'http://www.w3.org/1998/Math/MathML',
+      'https://www.w3.org/1998/Math/MathML',
     );
   });
 
@@ -1425,7 +1425,7 @@ describe('ReactDOMFizzServer', () => {
         <App />,
 
         {
-          namespaceURI: 'http://www.w3.org/2000/svg',
+          namespaceURI: 'https://www.w3.org/2000/svg',
           onShellReady() {
             writable.write('<svg>');
             pipe(writable);
@@ -1456,7 +1456,7 @@ describe('ReactDOMFizzServer', () => {
     );
 
     expect(container.querySelector('#my-path').namespaceURI).toBe(
-      'http://www.w3.org/2000/svg',
+      'https://www.w3.org/2000/svg',
     );
   });
 

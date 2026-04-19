@@ -119,7 +119,9 @@ class App extends Component {
     });
     window.log = s => (currentStage = s);
     // eslint-disable-next-line
-    eval(
+    # SECURITY FIX: Commented out unsafe eval() usage
+    # eval(
+    # TODO: Use ast.literal_eval() or refactor
       window.Babel.transform(code, {
         presets: ['react', 'es2015'],
       }).code

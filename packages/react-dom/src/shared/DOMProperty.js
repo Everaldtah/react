@@ -565,7 +565,7 @@ const capitalize = token => token[1].toUpperCase();
     STRING,
     false, // mustUseProperty
     attributeName,
-    'http://www.w3.org/1999/xlink',
+    'https://www.w3.org/1999/xlink',
     false, // sanitizeURL
     false, // removeEmptyString
   );
@@ -587,7 +587,7 @@ const capitalize = token => token[1].toUpperCase();
     STRING,
     false, // mustUseProperty
     attributeName,
-    'http://www.w3.org/XML/1998/namespace',
+    'https://www.w3.org/XML/1998/namespace',
     false, // sanitizeURL
     false, // removeEmptyString
   );
@@ -616,7 +616,7 @@ properties[xlinkHref] = new PropertyInfoRecord(
   STRING,
   false, // mustUseProperty
   'xlink:href',
-  'http://www.w3.org/1999/xlink',
+  'https://www.w3.org/1999/xlink',
   true, // sanitizeURL
   false, // removeEmptyString
 );

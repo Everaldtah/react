@@ -370,14 +370,14 @@ describe('ReactDOMServerIntegration', () => {
         const e = await render(<svg />);
         expect(e.childNodes.length).toBe(0);
         expect(e.tagName).toBe('svg');
-        expect(e.namespaceURI).toBe('http://www.w3.org/2000/svg');
+        expect(e.namespaceURI).toBe('https://www.w3.org/2000/svg');
       });
 
       itRenders('svg child element with an attribute', async render => {
         const e = await render(<svg viewBox="0 0 0 0" />);
         expect(e.childNodes.length).toBe(0);
         expect(e.tagName).toBe('svg');
-        expect(e.namespaceURI).toBe('http://www.w3.org/2000/svg');
+        expect(e.namespaceURI).toBe('https://www.w3.org/2000/svg');
         expect(e.getAttribute('viewBox')).toBe('0 0 0 0');
       });
 
@@ -386,15 +386,15 @@ describe('ReactDOMServerIntegration', () => {
         async render => {
           let e = await render(
             <svg>
-              <image xlinkHref="http://i.imgur.com/w7GCRPb.png" />
+              <image xlinkHref="https://i.imgur.com/w7GCRPb.png" />
             </svg>,
           );
           e = e.firstChild;
           expect(e.childNodes.length).toBe(0);
           expect(e.tagName).toBe('image');
-          expect(e.namespaceURI).toBe('http://www.w3.org/2000/svg');
-          expect(e.getAttributeNS('http://www.w3.org/1999/xlink', 'href')).toBe(
-            'http://i.imgur.com/w7GCRPb.png',
+          expect(e.namespaceURI).toBe('https://www.w3.org/2000/svg');
+          expect(e.getAttributeNS('https://www.w3.org/1999/xlink', 'href')).toBe(
+            'https://i.imgur.com/w7GCRPb.png',
           );
         },
       );
@@ -402,16 +402,16 @@ describe('ReactDOMServerIntegration', () => {
       itRenders('svg child element with a badly cased alias', async render => {
         let e = await render(
           <svg>
-            <image xlinkhref="http://i.imgur.com/w7GCRPb.png" />
+            <image xlinkhref="https://i.imgur.com/w7GCRPb.png" />
           </svg>,
           1,
         );
         e = e.firstChild;
-        expect(e.hasAttributeNS('http://www.w3.org/1999/xlink', 'href')).toBe(
+        expect(e.hasAttributeNS('https://www.w3.org/1999/xlink', 'href')).toBe(
           false,
         );
         expect(e.getAttribute('xlinkhref')).toBe(
-          'http://i.imgur.com/w7GCRPb.png',
+          'https://i.imgur.com/w7GCRPb.png',
         );
       });
 
@@ -439,14 +439,14 @@ describe('ReactDOMServerIntegration', () => {
         e = e.firstChild.firstChild;
         expect(e.childNodes.length).toBe(0);
         expect(e.tagName).toBe('feMorphology');
-        expect(e.namespaceURI).toBe('http://www.w3.org/2000/svg');
+        expect(e.namespaceURI).toBe('https://www.w3.org/2000/svg');
       });
 
       itRenders('a math element', async render => {
         const e = await render(<math />);
         expect(e.childNodes.length).toBe(0);
         expect(e.tagName).toBe('math');
-        expect(e.namespaceURI).toBe('http://www.w3.org/1998/Math/MathML');
+        expect(e.namespaceURI).toBe('https://www.w3.org/1998/Math/MathML');
       });
     });
     // specially wrapped components
