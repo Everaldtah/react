@@ -1,0 +1,79 @@
+[
+  {
+    "timestamp": "2026-04-25T18:01:37.883775",
+    "issues_found": 1392,
+    "fixes_generated": 9,
+    "issues": [
+      {
+        "file": "dangerfile.js",
+        "line": 15,
+        "type": "http_instead_https",
+        "severity": "MEDIUM",
+        "fix": "Use HTTPS instead of HTTP"
+      },
+      {
+        "file": "fixtures/dom/src/polyfills.js",
+        "line": 6,
+        "type": "http_instead_https",
+        "severity": "MEDIUM",
+        "fix": "Use HTTPS instead of HTTP"
+      },
+      {
+        "file": "fixtures/dom/src/polyfills.js",
+        "line": 7,
+        "type": "http_instead_https",
+        "severity": "MEDIUM",
+        "fix": "Use HTTPS instead of HTTP"
+      },
+      {
+        "file": "fixtures/dom/src/tags.js",
+        "line": 7,
+        "type": "hardcoded_secret",
+        "severity": "HIGH",
+        "fix": "Move to environment variables"
+      },
+      {
+        "file": "fixtures/dom/src/components/fixtures/suspense/index.js",
+        "line": 259,
+        "type": "http_instead_https",
+        "severity": "MEDIUM",
+        "fix": "Use HTTPS instead of HTTP"
+      },
+      {
+        "file": "fixtures/dom/src/components/fixtures/suspense/index.js",
+        "line": 263,
+        "type": "http_instead_https",
+        "severity": "MEDIUM",
+        "fix": "Use HTTPS instead of HTTP"
+      },
+      {
+        "file": "fixtures/dom/src/components/fixtures/suspense/index.js",
+        "line": 267,
+        "type": "http_instead_https",
+        "severity": "MEDIUM",
+        "fix": "Use HTTPS instead of HTTP"
+      },
+      {
+        "file": "fixtures/dom/src/components/fixtures/suspense/index.js",
+        "line": 271,
+        "type": "http_instead_https",
+        "severity": "MEDIUM",
+        "fix": "Use HTTPS instead of HTTP"
+      },
+      {
+        "file": "fixtures/dom/src/components/fixtures/text-inputs/index.js",
+        "line": 117,
+        "type": "http_instead_https",
+        "severity": "MEDIUM",
+        "fix": "Use HTTPS instead of HTTP"
+      },
+      {
+        "file": "fixtures/dom/src/components/fixtures/text-inputs/index.js",
+        "line": 148,
+        "type": "http_instead_https",
+        "severity": "MEDIUM",
+        "fix": "Use HTTPS instead of HTTP"
+      }
+    ]
+  }
+]
